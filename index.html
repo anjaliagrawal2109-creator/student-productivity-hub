@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Productivity Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>StudyHub</h2>
+            <p>Student Workspace</p>
+        </div>
+
+        <nav>
+            <p class="nav-heading">WORKSPACE</p>
+
+            <button class="nav-link active" data-page="dashboard">Dashboard</button>
+            <button class="nav-link" data-page="assignments">Assignments</button>
+            <button class="nav-link" data-page="quizzes">Quizzes</button>
+            <button class="nav-link" data-page="attendance">Attendance</button>
+            <button class="nav-link" data-page="projects">Projects</button>
+            <button class="nav-link" data-page="timetable">Timetable</button>
+            <button class="nav-link" data-page="planner">Study Planner</button>
+
+            <p class="nav-heading">PREFERENCES</p>
+            <button class="nav-link" id="theme-toggle">Switch Theme</button>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Your academic life, organized.</p>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-card">
+                <h2>Your academic journey, organized.</h2>
+                <p>Manage assignments, quizzes, attendance and your study schedule in one place.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Pending Assignments</h3>
+                    <p id="pending-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Upcoming Quizzes</h3>
+                    <p id="quiz-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Average Attendance</h3>
+                    <p id="average-attendance">0%</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active Projects</h3>
+                    <p id="project-count">0</p>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <h2>Upcoming Deadlines</h2>
+                <div id="dashboard-deadlines"></div>
+            </div>
+
+        </section>
+
+        <!-- Assignments -->
+        <section class="page" id="assignments">
+
+            <div class="content-card">
+                <h2>Assignments</h2>
+                <p class="description">Manage your academic deadlines.</p>
+
+                <form id="assignment-form" class="form-grid">
+
+                    <input type="text" id="assignment-title"
+                        placeholder="Assignment title" required>
+
+                    <input type="text" id="assignment-subject"
+                        placeholder="Subject" required>
+
+                    <input type="date" id="assignment-deadline" required>
+
+                    <button type="submit">Add Assignment</button>
+
+                </form>
+
+                <div id="assignment-list"></div>
+            </div>
+
+        </section>
+
+        <!-- Quizzes -->
+        <section class="page" id="quizzes">
+
+            <div class="content-card">
+                <h2>Quizzes</h2>
+                <p class="description">Keep track of upcoming quizzes and syllabus.</p>
+
+                <form id="quiz-form" class="form-grid">
+
+                    <input type="text" id="quiz-title"
+                        placeholder="Quiz name" required>
+
+                    <input type="text" id="quiz-subject"
+                        placeholder="Subject" required>
+
+                    <input type="date" id="quiz-date" required>
+
+                    <textarea id="quiz-syllabus"
+                        placeholder="Quiz syllabus or topics" required></textarea>
+
+                    <button type="submit">Add Quiz</button>
+
+                </form>
+
+                <div id="quiz-list"></div>
+            </div>
+
+        </section>
+
+        <!-- Attendance -->
+        <section class="page" id="attendance">
+
+            <div class="content-card">
+                <h2>Attendance Tracker</h2>
+                <p class="description">Track attendance subject by subject.</p>
+
+                <div class="target-box">
+                    <label for="attendance-target">Attendance Target (%)</label>
+                    <input type="number" id="attendance-target"
+                        min="1" max="100" value="75">
+                </div>
+
+                <form id="subject-form" class="form-grid">
+                    <input type="text" id="subject-name"
+                        placeholder="Subject name" required>
+
+                    <button type="submit">Add Subject</button>
+                </form>
+
+                <div id="attendance-list"></div>
+            </div>
+
+        </section>
+
+        <!-- Projects -->
+        <section class="page" id="projects">
+
+            <div class="content-card">
+                <h2>Projects</h2>
+                <p class="description">Keep track of your academic projects.</p>
+
+                <form id="project-form" class="form-grid">
+                    <input type="text" id="project-name"
+                        placeholder="Project name" required>
+
+                    <input type="date" id="project-deadline">
+
+                    <button type="submit">Add Project</button>
+                </form>
+
+                <div id="project-list"></div>
+            </div>
+
+        </section>
+
+        <!-- Timetable -->
+        <section class="page" id="timetable">
+
+            <div class="content-card">
+                <h2>Timetable</h2>
+                <p class="description">Organize your weekly class schedule.</p>
+
+                <form id="timetable-form" class="form-grid">
+
+                    <input type="text" id="class-subject"
+                        placeholder="Subject / Class" required>
+
+                    <select id="class-day" required>
+                        <option value="">Select day</option>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+                    </select>
+
+                    <input type="time" id="class-time" required>
+
+                    <button type="submit">Add Class</button>
+
+                </form>
+
+                <div id="timetable-list"></div>
+            </div>
+
+        </section>
+
+        <!-- Study Planner -->
+        <section class="page" id="planner">
+
+            <div class="content-card">
+                <h2>Study Planner</h2>
+                <p class="description">Plan your daily study goals.</p>
+
+                <form id="planner-form" class="form-grid">
+
+                    <input type="text" id="study-task"
+                        placeholder="What do you need to study?" required>
+
+                    <input type="date" id="study-date" required>
+
+                    <button type="submit">Add Study Task</button>
+
+                </form>
+
+                <div id="planner-list"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
